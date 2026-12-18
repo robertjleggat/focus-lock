@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>FocusLock</h1>
+    <div id="guard" class="guard"></div>
+  </header>
+  <div id="challenge" class="challenge" hidden>
+    <div class="ch-title"></div>
+    <p class="ch-text"></p>
+    <textarea rows="4" placeholder="Type the passage exactly (paste is disabled)"></textarea>
+    <div class="row">
+      <button class="ch-cancel secondary">Cancel</button>
+      <button class="ch-confirm">Unlock</button>
+    </div>
+    <div class="ch-error"></div>
+  </div>
+  <main id="sites"></main>
+  <footer id="footer"></footer>
+  <script src="../sites.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

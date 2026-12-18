@@ -1,0 +1,26 @@
+:root { --bg:#fff; --fg:#1a1a1a; --muted:#6b6b6b; --line:#e6e6e6; --accent:#1f5eff; --warn:#b54708; --ok:#067647; --bad:#b42318; }
+@media (prefers-color-scheme: dark) { :root { --bg:#18181a; --fg:#eee; --muted:#9a9a9a; --line:#2c2c2f; --accent:#6b93ff; --warn:#f79009; --ok:#47cd89; --bad:#f97066; } }
+* { box-sizing: border-box; }
+body { margin:0; width:360px; font:13px/1.4 -apple-system, system-ui, sans-serif; background:var(--bg); color:var(--fg); }
+header { padding:12px 14px 8px; border-bottom:1px solid var(--line); }
+h1 { font-size:15px; margin:0 0 4px; }
+.guard { font-size:12px; color:var(--muted); }
+.guard.ok::before { content:"● "; color:var(--ok); }
+.guard.bad::before { content:"● "; color:var(--bad); }
+main { max-height:440px; overflow-y:auto; }
+details { border-bottom:1px solid var(--line); }
+summary { padding:9px 14px; cursor:pointer; font-weight:600; display:flex; justify-content:space-between; }
+summary .count { font-weight:400; color:var(--muted); }
+.opt { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 14px 6px 24px; }
+.opt .state { font-size:11px; color:var(--muted); }
+.opt .state.active { color:var(--warn); }
+button { font:inherit; font-size:12px; padding:3px 9px; border-radius:6px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; white-space:nowrap; }
+button.secondary { background:transparent; color:var(--fg); border-color:var(--line); }
+button:disabled { opacity:.5; cursor:default; }
+.challenge { padding:12px 14px; border-bottom:1px solid var(--line); background:color-mix(in srgb, var(--accent) 6%, var(--bg)); }
+.ch-title { font-weight:600; margin-bottom:6px; }
+.ch-text { margin:0 0 8px; font-family:ui-monospace, Menlo, monospace; font-size:12px; user-select:none; -webkit-user-select:none; }
+textarea { width:100%; font:12px ui-monospace, Menlo, monospace; padding:6px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--fg); }
+.row { display:flex; justify-content:flex-end; gap:6px; margin-top:6px; }
+.ch-error { color:var(--bad); font-size:12px; margin-top:4px; }
+footer { padding:8px 14px; font-size:11px; color:var(--muted); }

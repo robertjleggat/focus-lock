@@ -1,0 +1,25 @@
+{
+  "_help": "Installed to /Library/Application Support/FocusLock/config.json (root-owned). Edit there with sudo; changes apply within ~2s. Option values: hide = hidden, temporary unlock allowed; lock = hidden, no unlock; show = not hidden. unlock.delayOverrides sets a per-item wait in minutes (0 = no wait).",
+  "unlock": {
+    "delayMinutes": 2,
+    "typing": false,
+    "durationMinutes": 15,
+    "maxDurationMinutes": 30,
+    "delayOverrides": { "instagram.stories": 0.5, "instagram.feed": 0.5 }
+  },
+  "sites": {
+    "instagram": { "forYou": "hide", "feed": "hide", "stories": "hide", "reels": "hide", "explore": "hide", "suggestions": "hide", "grayscale": "hide" },
+    "youtube":   { "home": "hide", "shorts": "hide", "related": "hide", "comments": "hide", "grayscale": "show" },
+    "x":         { "timeline": "hide", "trends": "hide", "whoToFollow": "hide", "explore": "hide", "grayscale": "hide" },
+    "reddit":    { "feed": "hide", "sidebar": "hide", "grayscale": "hide" },
+    "linkedin":  { "feed": "hide", "news": "hide", "grayscale": "show" },
+    "facebook":  { "feed": "hide", "reels": "hide", "grayscale": "hide" }
+  },
+  "daemon": {
+    "graceSeconds": 20,
+    "recoverySeconds": 60,
+    "quitChromeOnViolation": true,
+    "chromePolicy": true,
+    "safariGuard": true
+  }
+}
