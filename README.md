@@ -26,6 +26,12 @@ Chrome extension ──connectNative──▶ focuslock-host  (alive only while 
 - **Changing the rules:** edit `/Library/Application Support/FocusLock/config.json` with sudo. Options are `hide` (temporary unlock allowed), `lock` (never unlockable) or `show`. Wait time, typing and duration live under `unlock`. Changes apply within a few seconds.
 - The daemon doesn't enforce anything until it has seen the extension once, so setup can't lock you out.
 
+## Before you install
+
+- It runs on macOS with Chrome. Building needs the Xcode Command Line Tools (`xcode-select --install`) for `swiftc`.
+- It is built to be hard to switch off. The installer adds a root LaunchDaemon that edits `/etc/hosts`, sets Chrome policies and quits browsers. Read `scripts/install.sh` and `native/main.swift` before you run it with sudo.
+- I wrote it for my own Mac. The site list and defaults in `config.json` are mine; change them to suit you.
+
 ## Install
 
 ```bash
@@ -49,3 +55,7 @@ Uninstall: `sudo ./scripts/uninstall.sh`. Logs: `/var/log/focuslock.log` and `/t
 - Unlock state lives in `chrome.storage`, so editing it from DevTools would skip the wait.
 - `sudo` undoes everything.
 - Selectors break when sites change their markup. Reddit and logged-in Facebook selectors haven't been checked against live pages.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

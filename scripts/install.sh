@@ -12,6 +12,7 @@ AGENT="/Library/LaunchAgents/com.focuslock.safari.plist"
 GUI_UID="$(id -u "${SUDO_USER:-root}")"
 
 echo "Building…"
+sudo -u "${SUDO_USER:-root}" mkdir -p "$REPO/build"  # build/ is git-ignored, so a fresh clone has none
 sudo -u "${SUDO_USER:-root}" swiftc -O "$REPO/native/main.swift" -o "$REPO/build/focuslock"
 sudo -u "${SUDO_USER:-root}" "$REPO/scripts/build-safari-helper.sh"
 
